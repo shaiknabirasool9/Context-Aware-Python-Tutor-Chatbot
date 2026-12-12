@@ -1,7 +1,7 @@
 import json
 
 import streamlit as st
-from openai import OpenAI
+from chat_service import create_groq_client, get_assistant_response
 
 
 st.set_page_config(
@@ -40,10 +40,7 @@ if not groq_key:
     st.warning("Enter your Groq API key in the sidebar to start.")
     st.stop()
 
-client = OpenAI(
-    api_key=groq_key,
-    base_url="https://api.groq.com/openai/v1",
-)
+client = create_groq_client(groq_key)
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -62,22 +59,7 @@ if prompt:
 
     with st.chat_message("assistant"):
         try:
-            response = client.chat.completions.create(
-                model="openai/gpt-oss-120b",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You are a helpful Python instructor. "
-                            "Use simple English and practical examples. "
-                            "Keep the complete response within 100 words."
-                        ),
-                    },
-                    *st.session_state.messages,
-                ],
-                temperature=0.2,
-            )
-            answer = response.choices[0].message.content
+            answer = get_assistant_response(client, st.session_state.messages)
             st.markdown(answer)
             st.session_state.messages.append(
                 {"role": "assistant", "content": answer}

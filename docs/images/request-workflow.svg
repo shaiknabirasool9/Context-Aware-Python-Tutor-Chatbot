@@ -27,7 +27,7 @@
   <rect class="box" x="45" y="82" width="150" height="54"/>
   <text class="participant" x="120" y="115" text-anchor="middle">User</text>
   <rect class="box" x="280" y="82" width="170" height="54"/>
-  <text class="participant" x="365" y="115" text-anchor="middle">Streamlit UI</text>
+  <text class="participant" x="365" y="115" text-anchor="middle">Streamlit / Gradio</text>
   <rect class="box" x="520" y="82" width="170" height="54"/>
   <text class="participant" x="605" y="115" text-anchor="middle">Session State</text>
   <rect class="box" x="760" y="82" width="170" height="54"/>
@@ -42,7 +42,7 @@
   <line class="line" x1="1105" y1="136" x2="1105" y2="735"/>
 
   <rect class="step" x="35" y="157" width="1210" height="58"/>
-  <text class="label" x="55" y="181">1. Provide API key and submit a Python question</text>
+  <text class="label" x="55" y="181">1. Provide API key or use platform secret; submit a Python question</text>
   <path class="message" d="M120 195 H365"/>
 
   <rect class="step" x="35" y="229" width="1210" height="58"/>
