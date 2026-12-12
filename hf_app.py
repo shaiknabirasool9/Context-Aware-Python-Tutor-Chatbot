@@ -1,7 +1,7 @@
 import os
 
 import gradio as gr
-from openai import AuthenticationError
+from openai import AuthenticationError, BadRequestError
 
 from chat_service import create_groq_client, get_assistant_response
 
@@ -23,6 +23,8 @@ def respond(message, history, api_key):
         return get_assistant_response(client, messages)
     except AuthenticationError:
         return "Authentication failed. Check that your Groq API key is valid."
+    except BadRequestError as error:
+        return f"Groq rejected the request: {error.message}"
     except Exception as error:
         return f"Request failed: {type(error).__name__}"
 

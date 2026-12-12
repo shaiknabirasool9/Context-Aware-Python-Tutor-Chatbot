@@ -16,11 +16,15 @@ def create_groq_client(api_key: str) -> OpenAI:
 
 
 def get_assistant_response(client: OpenAI, messages: list[dict[str, str]]) -> str:
+    api_messages = [
+        {"role": message["role"], "content": message["content"]}
+        for message in messages
+    ]
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
-            *messages,
+            *api_messages,
         ],
         temperature=0.2,
     )
