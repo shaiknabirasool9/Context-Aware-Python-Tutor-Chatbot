@@ -5,6 +5,11 @@ from openai import AuthenticationError
 
 from chat_service import create_groq_client, get_assistant_response
 
+try:
+    import spaces
+except ImportError:
+    spaces = None
+
 
 def respond(message, history, api_key):
     key = (api_key or os.getenv("GROQ_API_KEY", "")).strip()
@@ -20,6 +25,10 @@ def respond(message, history, api_key):
         return "Authentication failed. Check that your Groq API key is valid."
     except Exception as error:
         return f"Request failed: {type(error).__name__}"
+
+
+if spaces is not None:
+    respond = spaces.GPU(respond)
 
 
 demo = gr.ChatInterface(
