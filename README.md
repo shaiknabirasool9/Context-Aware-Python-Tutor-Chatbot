@@ -81,7 +81,7 @@ does not persist conversations to a server-side database.
 - Simple and beginner-friendly responses
 - Clear chat option
 - Download chat conversation as JSON
-- Responsive Streamlit interface
+- Responsive Streamlit and Gradio interfaces
 - Simple system prompt limited to useful Python guidance
 
 ## Your Contribution
